@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Trent\Documents\GitHub\trents3drenderer\build\CMakeFiles\54c13388ec6038d60fc7c11fdb11fa20\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F13F753D-F886-3113-A27B-14DC16F85A5D}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
