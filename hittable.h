@@ -1,10 +1,9 @@
 #ifndef HITTABLE_H
 #define HITTABLE_H
 
-#include "ray.h"
+#include "rtweek.h"
 
-class hit_record {
-    public:
+struct hit_record {
     point3 p;
     vec3 normal;
     double t;
@@ -17,13 +16,18 @@ class hit_record {
         front_face = dot(r.direction(), outward_normal) < 0;
         normal = front_face ? outward_normal : -outward_normal;
     }
+    virtual bool hit(const ray& r, interval ray_t, hit_record& rec) const = 0;
 };
 
 class hittable {
     public:
     virtual ~hittable() = default;
 
-    virtual bool hit(const ray& r, double ray_tmin, double ray_tmax, hit_record& rec) const = 0;
+    virtual bool hit(
+        const ray& r, 
+        interval ray_t, 
+        hit_record& rec) 
+        const = 0;
 };
 
 #endif
