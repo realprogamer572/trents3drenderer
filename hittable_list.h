@@ -3,13 +3,11 @@
 
 #include "hittable.h"
 
-
 #include <vector>
 
 
-
 class hittable_list : public hittable {
-    public:
+  public:
     std::vector<shared_ptr<hittable>> objects;
 
     hittable_list() {}
@@ -24,7 +22,6 @@ class hittable_list : public hittable {
     bool hit(const ray& r, interval ray_t, hit_record& rec) const override {
         bool hit_anything = false;
         auto closest_so_far = ray_t.max;
-
         for (const auto& object : objects) {
             if (object->hit(r, interval(ray_t.min, closest_so_far), rec)) {
                 hit_anything = true;
@@ -35,5 +32,6 @@ class hittable_list : public hittable {
         return hit_anything;
     }
 };
+
 
 #endif

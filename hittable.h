@@ -3,7 +3,8 @@
 
 #include "rtweek.h"
 
-struct hit_record {
+class hit_record {
+    public:
     point3 p;
     vec3 normal;
     double t;
