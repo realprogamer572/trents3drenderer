@@ -3,10 +3,13 @@
 
 #include "rtweek.h"
 
+class material;
+
 class hit_record {
     public:
     point3 p;
     vec3 normal;
+    shared_ptr<material> mat;
     double t;
     bool front_face;
 
@@ -17,18 +20,13 @@ class hit_record {
         front_face = dot(r.direction(), outward_normal) < 0;
         normal = front_face ? outward_normal : -outward_normal;
     }
-    virtual bool hit(const ray& r, interval ray_t, hit_record& rec) const = 0;
 };
 
 class hittable {
     public:
     virtual ~hittable() = default;
 
-    virtual bool hit(
-        const ray& r, 
-        interval ray_t, 
-        hit_record& rec) 
-        const = 0;
+    virtual bool hit(const ray& r, interval ray_t, hit_record& rec) const = 0;
 };
 
 #endif
